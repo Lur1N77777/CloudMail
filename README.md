@@ -3,7 +3,7 @@
 <div align="center">
   <img src="./assets/images/icon.png" alt="CloudMail logo" width="96" height="96" />
 
-**V1.1.4 · 修复中文邮件乱码的 Cloudflare Temp Email 移动管理员 App**
+**V2.0.0 · Miuix完全重构 Cloudflare Temp Email 移动管理员 App**
 
 [![CI](https://github.com/agczsz/CloudMail/actions/workflows/ci.yml/badge.svg)](https://github.com/agczsz/CloudMail/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
