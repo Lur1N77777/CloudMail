@@ -210,7 +210,7 @@ cp .env.example .env.local
 
 ## 致谢
 
-CloudMail 基于 [dreamhunter2333/cloudflare_temp_email](https://github.com/dreamhunter2333/cloudflare_temp_email) 的 Cloudflare 临时邮箱项目生态开发。感谢 [dreamhunter2333](https://github.com/dreamhunter2333) 和上游项目贡献者提供邮箱后端、Web 管理能力和相关 API 行为。
+CloudMail 基于 [dreamhunter2333/cloudflare_temp_email](https://github.com/dreamhunter2333/cloudflare_temp_email) 的 Cloudflare 临时邮箱项目生态开发，以及 https://github.com/Lur1N77777/CloudMail 的APP进行二次开发。感谢 [dreamhunter2333](https://github.com/dreamhunter2333)   https://github.com/Lur1N77777/CloudMail 和上游项目贡献者提供邮箱后端、Web 管理能力和相关 API 行为。
 
 更多致谢信息见 [NOTICE](./docs/NOTICE.md)。
 
