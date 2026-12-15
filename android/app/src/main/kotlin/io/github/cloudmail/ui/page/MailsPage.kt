@@ -203,7 +203,6 @@ fun MailsPage(
                     title = "邮件",
                     subtitle = topSubtitle,
                     scrollBehavior = scrollBehavior,
-                    expandable = false,
                     actions = {
                         if (selectedTab == MailBoxTab.Inbox && controller.unreadMailKeys.isNotEmpty()) {
                             CloudTopBarIconButton(onClick = { controller.markAllRead() }) {

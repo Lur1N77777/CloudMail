@@ -134,7 +134,6 @@ fun CloudTopAppBar(
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     bottomContent: @Composable () -> Unit = {},
-    expandable: Boolean = true,
 ) {
     val backdrop = LocalBarBackdrop.current
     val scrolled by remember(scrollBehavior) {
@@ -155,7 +154,6 @@ fun CloudTopAppBar(
         navigationIcon = navigationIcon,
         actions = actions,
         bottomContent = bottomContent,
-        expandable = expandable,
     )
 }
 
