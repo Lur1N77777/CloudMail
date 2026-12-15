@@ -3,9 +3,9 @@
 <div align="center">
   <img src="./assets/images/icon.png" alt="CloudMail logo" width="96" height="96" />
 
-**V1.1.4 · 修复中文邮件乱码的 Cloudflare Temp Email 移动管理员 App**
+**V2.0.0 · Miuix完全重构 Cloudflare Temp Email 移动管理员 App**
 
-[![CI](https://github.com/Lur1N77777/CloudMail/actions/workflows/ci.yml/badge.svg)](https://github.com/Lur1N77777/CloudMail/actions/workflows/ci.yml)
+[![CI](https://github.com/agczsz/CloudMail/actions/workflows/ci.yml/badge.svg)](https://github.com/agczsz/CloudMail/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Expo](https://img.shields.io/badge/Expo-54-black.svg)](https://expo.dev/)
 [![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB.svg)](https://reactnative.dev/)
@@ -13,7 +13,7 @@
 
 [简体中文](./README.md) · [English](./docs/README.en.md)
 
-[下载 APK](https://github.com/Lur1N77777/CloudMail/releases) · [从源码构建](./docs/BUILD.md) · [API 说明](./docs/mailbox-api-report.md)
+[下载 APK](https://github.com/agczsz/CloudMail/releases) · [从源码构建](./docs/BUILD.md) · [API 说明](./docs/mailbox-api-report.md)
 
 </div>
 
@@ -25,14 +25,31 @@ CloudMail 是一个面向 **Cloudflare Temp Email / Cloudflare 临时邮箱** �
 
 CloudMail 当前主流程是 **管理员优先**：首次启动进入管理员设置，配置并校验成功后直接进入管理员后台，普通用户欢迎页不再作为主入口。
 
-## V1.1.4 更新重点
+## V2.0.0 更新重点
 
-V1.1.4 修复 [#17](https://github.com/Lur1N77777/CloudMail/issues/17) 中部分中文邮件在 HTML 和纯文本模式下显示乱码的问题。
+V2.0.0 根据Miuix框架进行完全重构
 
-- **中文编码兼容**：正确解析 GB2312、GBK、GB18030、Big5 等编码，覆盖邮件正文、主题、发件人名称和附件名称。
-- **旧缓存自动修复**：保留原文的邮箱缓存会重新解析，保留邮件标识和增量同步进度；无法恢复原文的管理员摘要会在联网刷新时重新获取。
-- **回归验证**：增加 Expo 原生解码环境下的多编码、附件和缓存迁移测试，防止同类乱码再次出现。
+### Miuix 原生 UI 重构
 
+- 采用 Miuix 组件与毛玻璃顶栏/底栏设计重构整体页面（邮件列表、邮件详情、写信、地址管理、设置）。
+- 优化邮件列表顶栏布局，将“邮件”标题与刷新操作整合在同一行，减少顶部空间占用。
+- 优化发件/收件人输入区域为紧凑型布局，扩大正文编辑区。
+
+### 异步同步与本地缓存
+
+- **支持本地邮件与地址缓存**：冷启动时先展示缓存数据，后台异步拉取新邮件并增量更新，避免“收件”页面长时间空转。
+- 单邮箱地址视图与总“收件”共用缓存，并在设置中提供清除缓存入口。
+- 修复分页加载（加载更多）只能触发一次以及新邮件与分类标签重叠的问题。
+
+### HTML 邮件渲染与阅读优化
+
+- 修复部分 HTML 邮件因外部资源加载阻塞导致内容框高度无法向下延伸的问题。
+- 完善邮件详情页底部元数据展示，支持深色模式下的 HTML 邮件深色自适应。
+
+### 标准回复关联与内嵌图片/附件发送
+
+- **回复自动关联**：支持长按邮件快捷回复，自动提取原邮件 `Message-ID` 与 `References`，在发送请求中携带 `In-Reply-To` 与 `References` 头信息，实现邮件会话自动归类。
+- **默认 HTML 发送与附件/内嵌图片支持**：正文默认封装标准 HTML 文档骨架并附带 `text/plain` 纯文本版本；支持添加文件与图片附件。发送带附件/内嵌图片的邮件时优先走 `/admin/send_mail_by_binding`（支持 `base64` 附件与 `cid:` 内联引用），若服务端未配置 `SEND_MAIL` binding 则自动回退至 `/admin/send_mail` 并内联图片数据，确保图片正常显示。
 ## 功能亮点
 
 - **Cloudflare Temp Email 移动管理员端**：连接你的 `cloudflare_temp_email` 兼容 Worker/API，在手机上管理临时邮箱系统。
@@ -57,14 +74,13 @@ V1.1.4 修复 [#17](https://github.com/Lur1N77777/CloudMail/issues/17) 中部分
 
 | 预览                                                                                                                                         | 说明                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| <a href="./docs/screenshots/admin-dashboard.jpg"><img src="./docs/screenshots/admin-dashboard.jpg" width="220" alt="管理员统计面板" /></a>   | **管理员统计面板**：集中展示可管理地址、收件、发件和未知地址收件数量，支持刷新和顶部标签切换。 |
-| <a href="./docs/screenshots/compose-mail.jpg"><img src="./docs/screenshots/compose-mail.jpg" width="220" alt="发件界面" /></a>               | **发送邮件**：选择发件身份，填写收件人、主题和正文。                                                         |
-| <a href="./docs/screenshots/settings-server.jpg"><img src="./docs/screenshots/settings-server.jpg" width="220" alt="服务器配置" /></a>       | **管理员设置**：配置 Worker 地址、Admin 密码、站点密码和自动刷新间隔。                                       |
-| <a href="./docs/screenshots/settings-appearance.jpg"><img src="./docs/screenshots/settings-appearance.jpg" width="220" alt="外观设置" /></a> | **外观设置**：选择浅色、深色、OLED 黑或跟随系统。                                                            |
+| <img width="1152" height="2560" alt="image" src="https://github.com/user-attachments/assets/899a08a9-602a-43e1-940a-0e9e569228ec" /> | **管理员统计面板**：集中展示可管理地址、收件、发件和未知地址收件数量，支持刷新和顶部标签切换。 |
+|    <img width="1152" height="2560" alt="image" src="https://github.com/user-attachments/assets/177a19d4-34c1-40c4-af24-354a1a909648" />   | **发送邮件**：选择发件身份，填写收件人、主题和正文。                                         |
+|<img width="1152" height="2560" alt="image" src="https://github.com/user-attachments/assets/22ce077b-8573-41c5-b48e-c93012316312" /> | **外观设置**：选择浅色、深色、OLED 黑或跟随系统。                                                  |
 
 ## 下载与安装
 
-从 [GitHub Releases](https://github.com/Lur1N77777/CloudMail/releases) 下载最新版 APK。
+从 [GitHub Releases](https://github.com/agczsz/CloudMail/releases) 下载最新版 APK。
 
 APK 不直接提交到源码仓库，构建产物通过 GitHub Releases 分发，以保持 Git 历史干净。
 
@@ -194,7 +210,7 @@ cp .env.example .env.local
 
 ## 致谢
 
-CloudMail 基于 [dreamhunter2333/cloudflare_temp_email](https://github.com/dreamhunter2333/cloudflare_temp_email) 的 Cloudflare 临时邮箱项目生态开发。感谢 [dreamhunter2333](https://github.com/dreamhunter2333) 和上游项目贡献者提供邮箱后端、Web 管理能力和相关 API 行为。
+CloudMail 基于 [dreamhunter2333/cloudflare_temp_email](https://github.com/dreamhunter2333/cloudflare_temp_email) 的 Cloudflare 临时邮箱项目生态开发，以及 https://github.com/Lur1N77777/CloudMail 的APP进行二次开发。感谢 [dreamhunter2333](https://github.com/dreamhunter2333)   https://github.com/Lur1N77777/CloudMail 和上游项目贡献者提供邮箱后端、Web 管理能力和相关 API 行为。
 
 更多致谢信息见 [NOTICE](./docs/NOTICE.md)。
 
@@ -202,7 +218,3 @@ CloudMail 基于 [dreamhunter2333/cloudflare_temp_email](https://github.com/drea
 
 CloudMail 使用 [MIT License](./LICENSE) 开源。请同时查看上游仓库的许可证和使用条款。
 
-## 友链 / Friendly Links
-
-- [LinuxDo 社区](https://linux.do/)：认可并感谢 LinuxDo 社区对开源交流、开发者互助和中文技术社区建设的支持。
-- [LinuxDo Community](https://linux.do/): recognized with appreciation for its support of open-source discussion, developer collaboration, and the Chinese tech community.
