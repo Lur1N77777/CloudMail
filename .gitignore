@@ -40,7 +40,10 @@ app-example
 
 # generated native folders
 /ios
-/android
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
 
 # IDE
 .vscode/
